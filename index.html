@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>MARBEL PARA</title>
+<title>MARBEL PARA — Village Marble Battle</title>
+<meta name="description" content="MARBEL PARA — Village Marble Battle. Knock the glass marbles out of the soil circle and collect them all." />
 <script>window.__introT0=performance.now();</script>
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -13,7 +14,7 @@
     background:linear-gradient(180deg,#7ec8f2 0%,#a8dcf5 34%,#ffe3ae 52%,#8fce62 68%,#4e9e3f 100%);
     overscroll-behavior:none; position:fixed; inset:0; width:100%;
     -webkit-touch-callout:none; touch-action:none;
-    font-family:system-ui,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;
+    font-family:system-ui,"Segoe UI",Roboto,sans-serif;
     user-select:none; -webkit-user-select:none; }
   #scene { position:fixed; inset:0; touch-action:none;
     background:linear-gradient(180deg,#7ec8f2 0%,#a8dcf5 34%,#ffe3ae 52%,#8fce62 68%,#4e9e3f 100%); }
@@ -46,7 +47,6 @@
   .iconBtn { min-width:42px; height:42px; padding:0 10px; border-radius:14px; font-size:17px; font-weight:800;
     background:rgba(43,30,16,.72); color:#fff7e8; border:2px solid rgba(255,255,255,.28);
     display:flex; align-items:center; justify-content:center; backdrop-filter:blur(3px); }
-  #langBtn { font-size:14px; }
 
   /* ---------- banner ---------- */
   #banner { position:fixed; left:50%; top:21%; transform:translate(-50%,-50%) scale(.9); z-index:11;
@@ -246,7 +246,6 @@
     #leftIn { font-size:11.5px; margin-top:2px; }
     #topBtns { top:calc(env(safe-area-inset-top,0px) + 4px); right:6px; gap:4px; }
     .iconBtn { min-width:37px; height:37px; border-radius:11px; font-size:14px; padding:0 7px; }
-    #langBtn { font-size:12px; }
     #banner { top:15%; padding:6px 16px; font-size:19px; }
     #controls { bottom:calc(max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)) + 6px); gap:4px; }
     #hint { display:none !important; }
@@ -276,7 +275,6 @@
     #scoreboard { justify-content:flex-start; max-width:100px; margin:0; }
     #topBtns { right:5px; gap:3px; }
     .iconBtn { min-width:32px; height:37px; border-radius:11px; font-size:13.5px; padding:0 4px; }
-    #langBtn { font-size:11px; }
     .chip { max-width:104px; }
     #camBtn { padding:2px 5px; } #camBtn .camIcon { font-size:14px; }
     .chip { font-size:12.5px; padding:3px 8px 3px 5px; }
@@ -290,9 +288,9 @@
 <div id="intro" role="img" aria-label="MARBEL PARA">
   <div id="introPaw">🐾</div>
   <div id="introTitle"><span style="color:#e63946;animation-delay:0.15s">M</span><span style="color:#ff7b2f;animation-delay:0.22s">A</span><span style="color:#ffb703;animation-delay:0.29s">R</span><span style="color:#2fbf4f;animation-delay:0.36s">B</span><span style="color:#1d9bf0;animation-delay:0.43s">E</span><span style="color:#8b5cf6;animation-delay:0.50s">L</span><span style="width:.45em"></span><span style="color:#ff5d9e;animation-delay:0.57s">P</span><span style="color:#e63946;animation-delay:0.64s">A</span><span style="color:#ff7b2f;animation-delay:0.71s">R</span><span style="color:#ffb703;animation-delay:0.78s">A</span></div>
-  <div id="introSub">Village Marble Battle • গ্রামের মার্বেল খেলা</div>
+  <div id="introSub">Village Marble Battle</div>
   <div id="introMarbles"><span style="background:radial-gradient(circle at 32% 28%,#fff 0%,#ffb3c1 24%,#e63946 64%,rgba(0,0,0,.45) 135%);animation-delay:0.55s,1.35s"></span><span style="background:radial-gradient(circle at 32% 28%,#fff 0%,#bde0fe 24%,#1d9bf0 64%,rgba(0,0,0,.45) 135%);animation-delay:0.64s,1.44s"></span><span style="background:radial-gradient(circle at 32% 28%,#fff 0%,#caffbf 24%,#2fbf4f 64%,rgba(0,0,0,.45) 135%);animation-delay:0.73s,1.53s"></span><span style="background:radial-gradient(circle at 32% 28%,#fff 0%,#fff3b0 24%,#ffb703 64%,rgba(0,0,0,.45) 135%);animation-delay:0.82s,1.62s"></span><span style="background:radial-gradient(circle at 32% 28%,#fff 0%,#e0c3fc 24%,#8b5cf6 64%,rgba(0,0,0,.45) 135%);animation-delay:0.91s,1.71s"></span><span style="background:radial-gradient(circle at 32% 28%,#fff 0%,#ffc8dd 24%,#ff5d9e 64%,rgba(0,0,0,.45) 135%);animation-delay:1.00s,1.80s"></span><span style="background:radial-gradient(circle at 32% 28%,#fff 0%,#b8f1e8 24%,#00b4a2 64%,rgba(0,0,0,.45) 135%);animation-delay:1.09s,1.89s"></span></div>
-  <div id="introTap">Tap to skip • ট্যাপ করলেই মেনু</div>
+  <div id="introTap">Tap to skip</div>
 </div>
 <div id="scene"></div>
 <div id="errBox"></div>
@@ -303,7 +301,6 @@
 </div>
 
 <div id="topBtns">
-  <button class="iconBtn" id="langBtn" aria-label="Language">বাংলা</button>
   <button class="iconBtn" id="soundBtn" aria-label="Sound">🔊</button>
   <button class="iconBtn" id="helpBtn" aria-label="Help">?</button>
   <button class="iconBtn" id="pauseBtn" aria-label="Pause">⏸</button>
@@ -5060,14 +5057,12 @@ var errBox=document.getElementById('errBox');
 window.addEventListener('error',function(e){errBox.style.display='block';errBox.textContent='Error: '+(e.message||e.type);});
 if(typeof THREE==='undefined'||!window.WebGLRenderingContext){
   errBox.style.display='block';
-  errBox.textContent='3D could not start on this browser — please try Chrome or update the browser. / এই ব্রাউজারে 3D চালু হয়নি — Chrome-এ খুলে দেখো।';
+  errBox.textContent='3D could not start on this browser — please try Chrome or update the browser.';
   return;
 }
 
-/* ================= i18n ================= */
-var lang='en';
-var STR={
- en:{ title:'MARBEL PARA', subtitle:'Village Marble Battle', opponents:'Opponents — tap to choose', shuffle:'🎲 Random', camTop:'TOP', camTitle:'Camera view', sub:'The village marble game! Knock the glass marbles out of the soil circle and collect them all.',
+/* ================= text (English only) ================= */
+var STR={ title:'MARBEL PARA', subtitle:'Village Marble Battle', opponents:'Opponents — tap to choose', shuffle:'🎲 Random', camTop:'TOP', camTitle:'Camera view', sub:'The village marble game! Knock the glass marbles out of the soil circle and collect them all.',
    players:'How many players?', play:'▶ PLAY', how:'How to play', helpTitle:'How to play',
    rules:['Drag your marble to place it on the glowing band, tap a marble in the circle to target it, then drag elsewhere and release to shoot — the dots show the way, the bar shows power. ◀ ▶ fine-adjusts aim and SHOOT fires too.',
      'Marbles knocked fully outside the circle are yours to keep.',
@@ -5085,28 +5080,7 @@ var STR={
    wins:function(n){return n+' wins!';}, youWin:'You win, White Cat! 🎉', tie:"It's a tie! 🤝",
    resultSub:function(c){return 'Collected '+c+' marbles';},
    playAgain:'▶ Play again', aiming:function(n){return n+' is aiming…';},
-   white:'White Cat', whiteShort:'White' },
- bn:{ title:'মার্বেল পাড়া', subtitle:'গ্রামের মার্বেল খেলা', opponents:'প্রতিপক্ষ — ট্যাপ করে বেছে নাও', shuffle:'🎲 এলোমেলো', camTop:'টপ', camTitle:'ক্যামেরা ভিউ', sub:'গ্রামের মার্বেল খেলা! মাটির বৃত্ত থেকে কাচের মার্বেল বের করে সব জিতে নাও।',
-   players:'কয়জন খেলবে?', play:'▶ খেলো', how:'কীভাবে খেলবে', helpTitle:'কীভাবে খেলবে',
-   rules:['নিজের মার্বেল টেনে জ্বলজ্বলে জায়গাটায় বসাও, বৃত্তের মার্বেলে ট্যাপ করলে সেটা টার্গেট হবে, তারপর অন্য জায়গায় টেনে ছেড়ে দিলেই শুট — বিন্দুগুলো পথ দেখাবে, বারটা শক্তি দেখাবে। ◀ ▶ দিয়ে নিশানা ঠিক করা যায়, শুট বোতামও আছে।',
-     'যে মার্বেল পুরোপুরি বৃত্তের বাইরে বের হবে, সেটা তোমার হয়ে যাবে।',
-     'কমপক্ষে একটা মার্বেল জিতলে আর নিজের মার্বেল বৃত্তের বাইরে থাকলে আবার শুট পাবে।',
-     'নিজের মার্বেল বৃত্তের ভেতরে থামলে পালা পরের খেলোয়াড়ের কাছে যাবে।',
-     'বৃত্ত খালি হলেই খেলা শেষ। যার মার্বেল সবচেয়ে বেশি, সে-ই জিতবে!'],
-   close:'বুঝেছি!', paused:'থামানো হয়েছে', resume:'▶ আবার চলো', restart:'↻ নতুন খেলা', menu:'মূল মেনু',
-   shoot:'শুট', hintDrag:'মার্বেল টেনে বসাও • টার্গেট ট্যাপ • টেনে শুট',
-   yourTurn:'তোমার পালা, হোয়াইট ক্যাট!', turnOf:function(n){return n+'-এর পালা';},
-   collected:function(n,c){return n+' '+c+'টা মার্বেল জিতল!';},
-   again:function(n){return n+' আবার শুট পেল!';},
-   inside:function(n){return n+'-এর মার্বেল ভেতরে থামল — পালা বদল!';},
-   miss:function(n){return n+' এবার কিছু পেল না।';},
-   left:function(c){return 'বৃত্তে আর '+c+'টা মার্বেল আছে';},
-   wins:function(n){return n+' জিতল!';}, youWin:'তুমি জিতলে, হোয়াইট ক্যাট! 🎉', tie:'ড্র হয়েছে! 🤝',
-   resultSub:function(c){return c+'টা মার্বেল জিতেছে';},
-   playAgain:'▶ আবার খেলো', aiming:function(n){return n+' নিশানা করছে…';},
-   white:'হোয়াইট ক্যাট', whiteShort:'সাদা' }
-};
-function T(){return STR[lang];}
+   white:'White Cat', whiteShort:'White' };
 
 /* ================= audio ================= */
 var AC=null, soundOn=true, masterGain=null;
@@ -5979,28 +5953,28 @@ function buildCat(def){
 
 /* ---- opponents: White Cat is the ONLY cat; everyone else is another animal ---- */
 var ANIMALS=[
- {kind:'dog',emoji:'🐶',en:'Dog',bn:'কুকুর',body:0xb07a45,belly:0xf3e0c2,ear:0x7a4a24,accent:0x5a3a1a,eye:0x2b1a0e,
+ {kind:'dog',emoji:'🐶',name:'Dog',body:0xb07a45,belly:0xf3e0c2,ear:0x7a4a24,accent:0x5a3a1a,eye:0x2b1a0e,
   chip:'radial-gradient(circle at 32% 28%,#fff2df,#b07a45 55%,#6e451f)',
   shooter:{base:'#b07a45',core:'#ffffff',accent:'#5a3a1a',style:'stripes'}},
- {kind:'rabbit',emoji:'🐰',en:'Rabbit',bn:'খরগোশ',body:0xc9c2d8,belly:0xffffff,ear:0xffb6c9,accent:0x8a7fa8,eye:0x33262e,
+ {kind:'rabbit',emoji:'🐰',name:'Rabbit',body:0xc9c2d8,belly:0xffffff,ear:0xffb6c9,accent:0x8a7fa8,eye:0x33262e,
   chip:'radial-gradient(circle at 32% 28%,#fff,#c9c2d8 55%,#8a7fa8)',
   shooter:{base:'#9d8fd0',core:'#ffffff',accent:'#ff8fab',style:'cateye'}},
- {kind:'panda',emoji:'🐼',en:'Panda',bn:'পান্ডা',body:0xf5f5f5,belly:0xffffff,ear:0x23232e,accent:0x23232e,eye:0x14141c,
+ {kind:'panda',emoji:'🐼',name:'Panda',body:0xf5f5f5,belly:0xffffff,ear:0x23232e,accent:0x23232e,eye:0x14141c,
   chip:'radial-gradient(circle at 32% 28%,#fff,#d8d8e0 45%,#23232e 115%)',
   shooter:{base:'#23232e',core:'#ffffff',accent:'#ffd23f',style:'cateye'}},
- {kind:'monkey',emoji:'🐵',en:'Monkey',bn:'বানর',body:0x8a5a33,belly:0xf0d0a8,ear:0xf0d0a8,accent:0x5f3c1e,eye:0x2b1a0e,
+ {kind:'monkey',emoji:'🐵',name:'Monkey',body:0x8a5a33,belly:0xf0d0a8,ear:0xf0d0a8,accent:0x5f3c1e,eye:0x2b1a0e,
   chip:'radial-gradient(circle at 32% 28%,#ffe9cf,#8a5a33 55%,#4e3013)',
   shooter:{base:'#8a5a33',core:'#f0d0a8',accent:'#ffd23f',style:'swirl'}},
- {kind:'frog',emoji:'🐸',en:'Frog',bn:'ব্যাঙ',body:0x43b04c,belly:0xf2ffd8,ear:0x2f7d32,accent:0xff8fab,eye:0x1c2b14,
+ {kind:'frog',emoji:'🐸',name:'Frog',body:0x43b04c,belly:0xf2ffd8,ear:0x2f7d32,accent:0xff8fab,eye:0x1c2b14,
   chip:'radial-gradient(circle at 32% 28%,#eaffd8,#43b04c 55%,#226b2a)',
   shooter:{base:'#17a34a',core:'#d8ffd0',accent:'#ffd23f',style:'speckle'}},
- {kind:'duck',emoji:'🦆',en:'Duck',bn:'হাঁস',body:0xffd23f,belly:0xfff3c4,ear:0xf59e0b,accent:0xe07b1f,eye:0x33240a,
+ {kind:'duck',emoji:'🦆',name:'Duck',body:0xffd23f,belly:0xfff3c4,ear:0xf59e0b,accent:0xe07b1f,eye:0x33240a,
   chip:'radial-gradient(circle at 32% 28%,#fff8d8,#ffd23f 55%,#d99a00)',
   shooter:{base:'#ffb703',core:'#ffffff',accent:'#ff7b2f',style:'stripes'}},
- {kind:'goat',emoji:'🐐',en:'Goat',bn:'ছাগল',body:0xe8e0d0,belly:0xffffff,ear:0xb8a888,accent:0x8a7a5a,eye:0x33291a,
+ {kind:'goat',emoji:'🐐',name:'Goat',body:0xe8e0d0,belly:0xffffff,ear:0xb8a888,accent:0x8a7a5a,eye:0x33291a,
   chip:'radial-gradient(circle at 32% 28%,#fff,#e8e0d0 55%,#a08c66)',
   shooter:{base:'#d9c9a8',core:'#ffffff',accent:'#8a7a5a',style:'swirl'}},
- {kind:'fox',emoji:'🦊',en:'Fox',bn:'শিয়াল',body:0xe8712a,belly:0xffffff,ear:0x5a3220,accent:0xffffff,eye:0x2b1608,
+ {kind:'fox',emoji:'🦊',name:'Fox',body:0xe8712a,belly:0xffffff,ear:0x5a3220,accent:0xffffff,eye:0x2b1608,
   chip:'radial-gradient(circle at 32% 28%,#ffe3cf,#e8712a 55%,#9c4410)',
   shooter:{base:'#ff7b2f',core:'#ffffff',accent:'#5a3220',style:'cateye'}}
 ];
@@ -6012,8 +5986,8 @@ function randomizeOpponents(){
 }
 randomizeOpponents();
 function animalOf(idx){ return ANIMALS[chosenAnimals[idx-1]]; }
-function playerName(idx){ return idx===0?T().white:(lang==='bn'?animalOf(idx).bn:animalOf(idx).en); }
-function playerShort(idx){ return idx===0?T().whiteShort:playerName(idx); }
+function playerName(idx){ return idx===0?STR.white:animalOf(idx).name; }
+function playerShort(idx){ return idx===0?STR.whiteShort:playerName(idx); }
 function chipCol(idx){
   return idx===0?'radial-gradient(circle at 32% 28%,#fff,#ffe3ee 45%,#ff8fab)':animalOf(idx).chip;
 }
@@ -6463,15 +6437,15 @@ function renderScoreboard(){
   }
   prevScores=scores.slice();
   var left=targets.filter(function(t){return t.active;}).length;
-  $('leftIn').textContent=state==='menu'?'':T().left(left);
+  $('leftIn').textContent=state==='menu'?'':STR.left(left);
 }
 function showBanner(text,ms){
   bannerEl.textContent=text; bannerEl.classList.add('show');
   if(bannerTimer)clearTimeout(bannerTimer);
   bannerTimer=setTimeout(function(){bannerEl.classList.remove('show');},ms||1900);
 }
-function applyLang(){
-  var t=T();
+function applyText(){
+  var t=STR;
   $('menuTitle').textContent=t.title;
   $('menuSubtitle').textContent=t.subtitle;
   $('menuSub').textContent=t.sub;
@@ -6494,15 +6468,13 @@ function applyLang(){
   $('shootBtn').textContent=t.shoot;
   $('againBtn').textContent=t.playAgain;
   $('resultMenuBtn').textContent=t.menu;
-  $('langBtn').textContent=lang==='en'?'বাংলা':'English';
-  document.documentElement.lang=lang==='en'?'en':'bn';
   renderScoreboard(); updateHint();
   if(state==='over')renderResult();
 }
 function updateHint(){
   var hint=$('hint');
-  if(state==='aim')hint.textContent=T().hintDrag;
-  else if(state==='botAim')hint.textContent=T().aiming(playerName(current));
+  if(state==='aim')hint.textContent=STR.hintDrag;
+  else if(state==='botAim')hint.textContent=STR.aiming(playerName(current));
   else hint.textContent='';
   hint.style.display=hint.textContent?'block':'none';
   var humanTurn=(state==='aim');
@@ -6547,11 +6519,11 @@ function beginTurn(first){
   if(current===0){
     state='aim';
     sendCatToShooter(0,shooter.x,shooter.z,aimAngle);
-    showBanner(first?T().yourTurn:T().yourTurn,1500);
+    showBanner(first?STR.yourTurn:STR.yourTurn,1500);
   }else{
     state='botAim'; botTimer=0; botPlan=planBotShot();
     botPlan.stand=sendCatToShooter(current,botPlan.placeX,botPlan.placeZ,botPlan.angle);
-    showBanner(T().turnOf(playerName(current)),1400);
+    showBanner(STR.turnOf(playerName(current)),1400);
   }
   renderScoreboard(); updateHint(); updateAimGuide();
 }
@@ -6603,7 +6575,7 @@ function endOfRoll(){
     scores[current]+=collected.length;
     players[current].celebrate=0.95;
     collectSound(collected.length);
-    showBanner(T().collected(name,collected.length),2000);
+    showBanner(STR.collected(name,collected.length),2000);
     var catPos=players[current].cat.position;
     collected.forEach(function(t,i){
       t.active=false;
@@ -6615,8 +6587,8 @@ function endOfRoll(){
     renderScoreboard();
     later(function(){ afterCollect(collected.length,shooterInside); },750+collected.length*130);
   }else{
-    if(shooterInside)showBanner(T().inside(name),1900);
-    else showBanner(T().miss(name),1500);
+    if(shooterInside)showBanner(STR.inside(name),1900);
+    else showBanner(STR.miss(name),1500);
     state='collecting';
     later(function(){ nextTurn(false); },950);
   }
@@ -6626,7 +6598,7 @@ function afterCollect(count,shooterInside){
   var left=targets.filter(function(t){return t.active;}).length;
   if(left===0){ finishGame(); return; }
   if(count>0 && !shooterInside){
-    showBanner(T().again(playerName(current)),1500);
+    showBanner(STR.again(playerName(current)),1500);
     later(function(){ beginTurn(false); },650);
   }else{
     nextTurn(true);
@@ -6650,7 +6622,7 @@ function finishGame(){
   later(function(){ $('resultOv').classList.remove('hidden'); },1500);
 }
 function renderResult(){
-  var t=T();
+  var t=STR;
   var topScore=Math.max.apply(null,scores.slice(0,playerCount));
   var tied=scores.slice(0,playerCount).filter(function(v){return v===topScore;}).length>1;
   $('resultTitle').textContent=tied?t.tie:(winnerIdx===0?t.youWin:t.wins(playerName(winnerIdx)));
@@ -7024,14 +6996,11 @@ $('againBtn').addEventListener('click',function(){
 $('howBtn').addEventListener('click',function(){initAudio();$('helpOv').classList.remove('hidden');});
 $('helpBtn').addEventListener('click',function(){initAudio();$('helpOv').classList.remove('hidden');});
 $('helpClose').addEventListener('click',function(){$('helpOv').classList.add('hidden');});
-$('langBtn').addEventListener('click',function(){
-  initAudio(); lang=(lang==='en'?'bn':'en'); applyLang();
-});
 $('camBtn').addEventListener('click',function(){
   initAudio(); tone(990,0.08,'sine',0.1,1320);
   camMode=(camMode==='top')?'normal':'top';
   camBlendTarget=(camMode==='top')?1:0;
-  $('camLabel').textContent=camMode==='top'?T().camTop:'3D';
+  $('camLabel').textContent=camMode==='top'?STR.camTop:'3D';
 });
 $('soundBtn').addEventListener('click',function(){
   initAudio(); soundOn=!soundOn;
@@ -7439,7 +7408,7 @@ function animate(now){
 
 /* ================= boot ================= */
 setPlayerCount(2);
-applyLang();
+applyText();
 try{ renderer.render(scene,camera); }catch(e){}
 requestAnimationFrame(animate);
 /* logo intro: menu + village are fully built behind it, so reveal is stable */
