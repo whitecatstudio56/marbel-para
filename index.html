@@ -5134,7 +5134,8 @@ function scheduleBirds(){
 /* ================= three setup ================= */
 var container=document.getElementById('scene');
 var renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
-var pixelCap=Math.min(window.devicePixelRatio||1,1.75);
+var basePixelCap=Math.min(window.devicePixelRatio||1,2);
+var pixelCap=basePixelCap;
 renderer.setPixelRatio(pixelCap);
 renderer.setSize(window.innerWidth,window.innerHeight);
 renderer.shadowMap.enabled=true;
@@ -5215,19 +5216,19 @@ function canvasTex(w,h,draw){
   var c=document.createElement('canvas'); c.width=w; c.height=h;
   draw(c.getContext('2d'),w,h);
   var t=new THREE.CanvasTexture(c);
-  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8;
+  t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
   return t;
 }
-var grassTex=canvasTex(512,512,function(g,w,h){
+var grassTex=canvasTex(1024,1024,function(g,w,h){ g.scale(2,2); w=512; h=512;
   g.fillStyle='#5da244'; g.fillRect(0,0,w,h);
   var cols=['#4c8f38','#6cb354','#79c05e','#558f3c','#8fca6d'];
-  for(var i=0;i<9000;i++){
+  for(var i=0;i<22000;i++){
     g.strokeStyle=cols[i%cols.length]; g.lineWidth=1.4;
     var x=Math.random()*w,y=Math.random()*h;
     g.beginPath(); g.moveTo(x,y); g.lineTo(x+(Math.random()*4-2),y-3-Math.random()*5); g.stroke();
   }
   var speck=['#ff5d9e','#ffd23f','#ffffff','#ff9f1c','#c77dff'];
-  for(var fs=0;fs<240;fs++){ g.fillStyle=speck[fs%5]; g.globalAlpha=0.75;
+  for(var fs=0;fs<600;fs++){ g.fillStyle=speck[fs%5]; g.globalAlpha=0.75;
     g.beginPath(); g.arc(Math.random()*w,Math.random()*h,1.4+Math.random()*1.6,0,7); g.fill(); }
   g.globalAlpha=1;
   for(var j=0;j<40;j++){ g.fillStyle='rgba(140,110,60,0.10)';
@@ -5235,12 +5236,12 @@ var grassTex=canvasTex(512,512,function(g,w,h){
 });
 grassTex.wrapS=grassTex.wrapT=THREE.RepeatWrapping; grassTex.repeat.set(9,9);
 
-var dirtTex=canvasTex(512,512,function(g,w,h){
+var dirtTex=canvasTex(1024,1024,function(g,w,h){ g.scale(2,2); w=512; h=512;
   var grad=g.createRadialGradient(256,256,40,256,256,256);
   grad.addColorStop(0,'#b08254'); grad.addColorStop(0.72,'#a1764a'); grad.addColorStop(1,'#8a653c');
   g.fillStyle=grad; g.fillRect(0,0,w,h);
   var cols=['#8a653c','#c09a68','#96703f','#b58c5a','#7c5830'];
-  for(var i=0;i<5200;i++){
+  for(var i=0;i<13000;i++){
     g.fillStyle=cols[i%cols.length];
     g.beginPath(); g.arc(Math.random()*w,Math.random()*h,0.8+Math.random()*2.6,0,7); g.fill();
   }
@@ -5248,21 +5249,21 @@ var dirtTex=canvasTex(512,512,function(g,w,h){
     g.beginPath(); g.ellipse(Math.random()*w,Math.random()*h,3+Math.random()*7,2+Math.random()*4,Math.random()*3,0,7); g.fill(); }
   // dry cracks, pale grit and tiny stones in the soil
   g.strokeStyle='rgba(80,54,28,0.4)'; g.lineWidth=1;
-  for(var c=0;c<46;c++){
+  for(var c=0;c<90;c++){
     var cx=Math.random()*w, cy=Math.random()*h;
     g.beginPath(); g.moveTo(cx,cy);
     for(var seg=0;seg<4;seg++){ cx+=(Math.random()-0.5)*36; cy+=(Math.random()-0.5)*36; g.lineTo(cx,cy); }
     g.stroke();
   }
-  for(var st=0;st<260;st++){
+  for(var st=0;st<700;st++){
     g.fillStyle=st%3?'rgba(232,214,178,0.8)':'rgba(120,96,64,0.9)';
     g.beginPath(); g.arc(Math.random()*w,Math.random()*h,0.7+Math.random()*1.8,0,7); g.fill();
   }
 });
 
-var wallTex=canvasTex(256,256,function(g,w,h){
+var wallTex=canvasTex(512,512,function(g,w,h){ g.scale(2,2); w=256; h=256;
   g.fillStyle='#f2e4c8'; g.fillRect(0,0,w,h);
-  for(var i=0;i<2600;i++){
+  for(var i=0;i<7000;i++){
     g.fillStyle=i%2?'rgba(190,160,110,0.16)':'rgba(255,250,235,0.2)';
     g.fillRect(Math.random()*w,Math.random()*h,2.5,2.5);
   }
@@ -5272,7 +5273,7 @@ var wallTex=canvasTex(256,256,function(g,w,h){
     g.beginPath(); g.ellipse(Math.random()*w,Math.random()*h,16+Math.random()*26,8+Math.random()*14,0,0,7); g.fill(); }
 });
 wallTex.wrapS=wallTex.wrapT=THREE.RepeatWrapping;
-var roofTex=canvasTex(256,256,function(g,w,h){
+var roofTex=canvasTex(512,512,function(g,w,h){ g.scale(2,2); w=256; h=256;
   g.fillStyle='#cfd8dc'; g.fillRect(0,0,w,h);
   for(var x=0;x<w;x+=16){
     var gr=g.createLinearGradient(x,0,x+16,0);
@@ -5281,7 +5282,7 @@ var roofTex=canvasTex(256,256,function(g,w,h){
     gr.addColorStop(1,'rgba(70,84,92,0.55)');
     g.fillStyle=gr; g.fillRect(x,0,16,h);
   }
-  for(var i=0;i<130;i++){
+  for(var i=0;i<320;i++){
     g.fillStyle='rgba(150,92,52,'+(0.1+Math.random()*0.3)+')';
     g.beginPath(); g.arc(Math.random()*w,Math.random()*h,1+Math.random()*4,0,7); g.fill();
   }
@@ -5341,7 +5342,7 @@ var SHOOTER_DESIGNS=[
  {base:'#ffffff',core:'#ff2e88',accent:'#ffd23f',style:'cateye'}   // White Cat — pink bow
 ];
 function marbleTexture(d){
-  return canvasTex(256,128,function(g,w,h){
+  return canvasTex(512,256,function(g,w,h){ g.scale(2,2); w=256; h=128;
     g.fillStyle=d.base; g.fillRect(0,0,w,h);
     var grad=g.createLinearGradient(0,0,0,h);
     grad.addColorStop(0,'rgba(255,255,255,0.28)');
@@ -5375,7 +5376,7 @@ function marbleTexture(d){
         g.fillRect(0,-30,13,h+70); g.restore(); g.globalAlpha=1;
       }
     }else{ // speckle
-      for(var i=0;i<130;i++){
+      for(var i=0;i<300;i++){
         g.fillStyle=i%3?d.core:d.accent; g.globalAlpha=0.55+Math.random()*0.45;
         g.beginPath(); g.arc(Math.random()*w,Math.random()*h,1.5+Math.random()*4.5,0,7); g.fill();
       }
@@ -5388,7 +5389,7 @@ function marbleTexture(d){
       g.fillRect(0,h/2-5,w,10);
       g.fillStyle='#fff3c4'; g.fillRect(0,h/2-2,w,3);
       g.globalAlpha=1;
-      for(var sp=0;sp<26;sp++){
+      for(var sp=0;sp<60;sp++){
         g.fillStyle=sp%2?'#ffffff':'#ffe066';
         g.beginPath(); g.arc(Math.random()*w,Math.random()*h,1+Math.random()*2.2,0,7); g.fill();
       }
@@ -7038,6 +7039,28 @@ $('resultMenuBtn').addEventListener('click',toMenu);
 /* ================= main loop ================= */
 var last=performance.now(), physAcc=0, elapsed=0, frameNo=0;
 var fpsFrames=0, fpsTime=0, qualityLevel=0, glintTimer=0, trailTimer=0;
+var qualityBorn=performance.now(), lowStreak=0, qualityCooldown=0;
+function applyQuality(){
+  var ambient=qualityLevel<1;
+  ambientOn=ambient;
+  if(leafMesh)leafMesh.visible=ambient;
+  birds.forEach(function(b){b.g.visible=ambient;});
+  smokePuffs.forEach(function(pu){pu.mesh.visible=ambient;});
+  ripples.forEach(function(r){r.mesh.visible=ambient;});
+  butterflies.forEach(function(bf){bf.g.visible=ambient;});
+  if(pondSparkle)pondSparkle.visible=ambient;
+  sparkCap=qualityLevel===0?26:qualityLevel===1?12:qualityLevel===2?6:3;
+  var shadows=qualityLevel<2;
+  if(sun.castShadow!==shadows){ sun.castShadow=shadows; if(shadows)renderer.shadowMap.needsUpdate=true; }
+  var pr=qualityLevel<3?basePixelCap:Math.max(1.25,basePixelCap*0.75);
+  if(Math.abs(pr-pixelCap)>0.001){
+    pixelCap=pr; renderer.setPixelRatio(pixelCap);
+    renderer.setSize(window.innerWidth,window.innerHeight);
+  }
+}
+document.addEventListener('visibilitychange',function(){
+  fpsFrames=0; fpsTime=0; lowStreak=0; last=performance.now();
+});
 function animate(now){
   requestAnimationFrame(animate);
   try{
@@ -7047,30 +7070,22 @@ function animate(now){
       if(Math.abs(camBlendTarget-camBlend)<0.002)camBlend=camBlendTarget;
       applyCamera();
     }
-    // adaptive quality: if frame rate falls, shed ambient/particles/shadows/pixels
-    // first — input handling and physics step size never change.
+    // adaptive quality: shed ambient life first, then shadows, and only as a
+    // last resort lower resolution (floor 1.25, never blurry). A brief dip or
+    // the load/intro compile never triggers it, and quality climbs back up
+    // when the frame rate recovers. Input/physics never change.
     fpsFrames++; fpsTime+=Math.min(rawDt,0.5);
-    if(fpsTime>2.5){
+    if(fpsTime>2){
       var fps=fpsFrames/fpsTime; fpsFrames=0; fpsTime=0;
-      if(fps<34&&qualityLevel<3){
-        qualityLevel++;
-        if(qualityLevel===1){
-          pixelCap=Math.min(pixelCap,1.25); renderer.setPixelRatio(pixelCap);
-          ambientOn=false; sparkCap=12;
-          if(leafMesh)leafMesh.visible=false;
-          birds.forEach(function(b){b.g.visible=false;});
-          smokePuffs.forEach(function(pu){pu.mesh.visible=false;});
-          ripples.forEach(function(r){r.mesh.visible=false;});
-          butterflies.forEach(function(bf){bf.g.visible=false;});
-          if(pondSparkle)pondSparkle.visible=false;
-        }else if(qualityLevel===2){
-          pixelCap=1; renderer.setPixelRatio(pixelCap);
-          sun.castShadow=false; sparkCap=6;
-        }else{
-          pixelCap=0.8; renderer.setPixelRatio(pixelCap);
-          renderer.shadowMap.enabled=false; sparkCap=3;
-          scene.traverse(function(o){ if(o.material)o.material.needsUpdate=true; });
-        }
+      if(now-qualityBorn>5000&&now>qualityCooldown){
+        if(fps<34&&qualityLevel<3){
+          lowStreak++;
+          if(lowStreak>=2){
+            qualityLevel++; lowStreak=0; qualityCooldown=now+4000; applyQuality();
+          }
+        }else if(fps>52&&qualityLevel>0){
+          qualityLevel--; lowStreak=0; qualityCooldown=now+4000; applyQuality();
+        }else lowStreak=0;
       }
     }
     if(!paused){
